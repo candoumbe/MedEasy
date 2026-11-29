@@ -4,7 +4,7 @@
     "language": "typescript/nodejs"
   },
   "sdk": {
-    "version": "13.6.5"
+    "version": "17.0.0"
   },
   "profiles": {
     "https": {
@@ -16,10 +16,10 @@
     }
   },
   "packages": {
-    "Aspire.Hosting.Keycloak": "13.6.5-preview.1.26559.7",
-    "Aspire.Hosting.PostgreSQL": "13.6.5",
-    "Aspire.Hosting.RabbitMQ": "13.6.5",
-    "Aspire.Hosting.Python": "13.6.5",
+    "Aspire.Hosting.Keycloak": "17.0.0-preview.1.26567.5",
+    "Aspire.Hosting.PostgreSQL": "17.0.0",
+    "Aspire.Hosting.RabbitMQ": "17.0.0",
+    "Aspire.Hosting.Python": "17.0.0",
     "CommunityToolkit.Aspire.Hosting.Minio": "13.5.0"
   }
 }

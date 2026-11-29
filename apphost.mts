@@ -65,7 +65,7 @@ const images = {
   physiotrack: {
      // The physiotrack worker is responsible for initializing the database and running migrations.
     worker: {
-      name: "physiotrack-worker",
+      name: "physiotrack-migrator",
       registry: `ghcr.io/candoumbe/physiotrack-migrator:${physiotrackMigratorImageTag}`,
     },
     api: {
@@ -159,7 +159,8 @@ const physiotrackDatabase = await physiotrackPostgres.addDatabase("physiotrack")
 const physiotrackHost = await physiotrackPostgres.host();
 const physiotrackPort = await physiotrackPostgres.port();
 const physiotrackMigrator = await builder
-  .addDockerfile("physiotrack-migrator", "./physiotrack/migrator")
+  .addContainer(images.physiotrack.worker.name, images.physiotrack.worker.registry)
+  .withImagePullPolicy(ImagePullPolicy.Always)
   .waitFor(physiotrackDatabase)
   .withEnvironment("PHYSIOTRACK_MIGRATOR_HOST", physiotrackHost)
   .withEnvironment("PHYSIOTRACK_MIGRATOR_PORT", physiotrackPort)
@@ -171,6 +172,7 @@ const physiotrackMigrator = await builder
 
 const physiotrackApi = await builder
   .addContainer(images.physiotrack.api.name, images.physiotrack.api.registry)
+  .withImagePullPolicy(ImagePullPolicy.Always)
   .waitForCompletion(physiotrackMigrator)
   .withEnvironment("PHYSIOTRACK_DATABASE_HOST", physiotrackHost)
   .withEnvironment("PHYSIOTRACK_DATABASE_PORT", physiotrackPort)
